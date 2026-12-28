@@ -1,0 +1,127 @@
+{
+  "name": "Boletim Agro com IA (Ollama local)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "a1",
+      "name": "Todo dia às 7h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "id": "a2",
+      "name": "Testar agora",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=agroneg%C3%B3cio+Mato+Grosso&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Notícias do agro (RSS)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [240, 100]
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "id": "a4",
+      "name": "10 mais recentes",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [460, 100]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            { "fieldToAggregate": "title" },
+            { "fieldToAggregate": "link" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a5",
+      "name": "Juntar manchetes",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [680, 100]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você é um analista do agronegócio de Mato Grosso. Com base APENAS nas manchetes abaixo, escreva em português um boletim curto para gestores:\n1. Três destaques do dia, em uma frase cada.\n2. Um ponto de atenção (preço, clima, logística ou política agrícola), se houver.\nNão invente fatos que não estejam nas manchetes. Ao final, liste os links usados.\n\nManchetes:\n{{ $json.title.map((t, i) => (i + 1) + '. ' + t + ' — ' + $json.link[i]).join('\\n') }}"
+      },
+      "id": "a6",
+      "name": "Resumir com IA",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [900, 100]
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:latest",
+        "options": {}
+      },
+      "id": "a7",
+      "name": "Ollama (llama3.2)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [900, 320]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "text",
+        "options": {
+          "fileName": "=boletim-agro-{{ $now.toFormat('yyyy-MM-dd') }}.md"
+        }
+      },
+      "id": "a8",
+      "name": "Transformar em arquivo",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [1140, 100]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=boletim-agro-{{ $now.toFormat('yyyy-MM-dd') }}.md",
+        "options": {}
+      },
+      "id": "a9",
+      "name": "Salvar boletim",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1360, 100]
+    }
+  ],
+  "connections": {
+    "Todo dia às 7h": { "main": [[{ "node": "Notícias do agro (RSS)", "type": "main", "index": 0 }]] },
+    "Testar agora": { "main": [[{ "node": "Notícias do agro (RSS)", "type": "main", "index": 0 }]] },
+    "Notícias do agro (RSS)": { "main": [[{ "node": "10 mais recentes", "type": "main", "index": 0 }]] },
+    "10 mais recentes": { "main": [[{ "node": "Juntar manchetes", "type": "main", "index": 0 }]] },
+    "Juntar manchetes": { "main": [[{ "node": "Resumir com IA", "type": "main", "index": 0 }]] },
+    "Ollama (llama3.2)": { "ai_languageModel": [[{ "node": "Resumir com IA", "type": "ai_languageModel", "index": 0 }]] },
+    "Resumir com IA": { "main": [[{ "node": "Transformar em arquivo", "type": "main", "index": 0 }]] },
+    "Transformar em arquivo": { "main": [[{ "node": "Salvar boletim", "type": "main", "index": 0 }]] }
+  },
+  "settings": {},
+  "pinData": {}
+}
