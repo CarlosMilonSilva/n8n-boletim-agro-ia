@@ -18,7 +18,7 @@ O prompt manda a IA usar **só** as manchetes recebidas, não inventar fatos e l
 
 ## Instalação
 
-> **Windows sem linha de comando:** siga o [passo a passo de instalação](INSTALACAO.md) e use o `Iniciar n8n.bat`.
+> **Windows sem linha de comando:** dê dois cliques em `Instalar e verificar.bat`. Uma janela confere e instala o que falta (Node.js 22, Ollama, modelo) e inicia o n8n. Detalhes no [passo a passo de instalação](INSTALACAO.md).
 
 1. **Ollama:** instale em https://ollama.com/download e baixe o modelo:
    ```bash

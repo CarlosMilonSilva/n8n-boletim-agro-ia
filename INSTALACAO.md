@@ -2,12 +2,24 @@
 
 Tempo estimado: 30 minutos, a maior parte esperando downloads. Depois de instalado, o n8n é usado todo pelo navegador.
 
-## 1. Instale o Ollama e o modelo
+## Caminho fácil: o instalador
+
+1. No GitHub, clique no botão verde **Code** → **Download ZIP**. Clique com o botão direito no arquivo baixado → **Extrair tudo**.
+2. Dê dois cliques em **`Instalar e verificar.bat`**.
+3. Abre uma janela com a lista do que precisa: Node.js 22, Ollama e o modelo. Item verde (✔) está pronto; item vermelho (✘) tem um botão ao lado que resolve.
+4. Se o seu Node.js for de outra versão (24, 26…), o botão **Trocar para o 22** desinstala o atual, instala o 22 e limpa o cache do n8n.
+5. Quando tudo estiver verde, clique em **Iniciar o n8n** e continue no passo 5 do caminho manual (importar e rodar o fluxo).
+
+Nas próximas vezes, abra direto pelo **`Iniciar n8n.bat`**. Se o instalador não funcionar no seu computador, siga o caminho manual abaixo.
+
+## Caminho manual
+
+### 1. Instale o Ollama e o modelo
 
 1. Baixe em [ollama.com/download](https://ollama.com/download) e instale. Deixe o Ollama aberto.
 2. O modelo `llama3.2` pode ser baixado pela janela do projeto [rag-manuais-agro](https://github.com/CarlosMilonSilva/rag-manuais-agro) (botão **Baixar modelos**) ou digitando `ollama pull llama3.2` uma única vez.
 
-## 2. Instale o Node.js 22 LTS
+### 2. Instale o Node.js 22 LTS
 
 O n8n funciona com o Node.js **22 LTS**. Versões mais novas (24, 26) podem falhar ao instalar o banco de dados interno do n8n.
 
@@ -15,12 +27,12 @@ O n8n funciona com o Node.js **22 LTS**. Versões mais novas (24, 26) podem falh
 2. Baixe o **Node.js 22 LTS** (instalador `.msi` para Windows) em [nodejs.org/en/download](https://nodejs.org/en/download) e instale com as opções padrão.
 3. Se você já tentou rodar o n8n antes, apague a pasta de cache: cole `%LOCALAPPDATA%\npm-cache` na barra de endereço do Explorador de Arquivos e apague a pasta **`_npx`**.
 
-## 3. Baixe este projeto
+### 3. Baixe este projeto
 
 1. No GitHub, clique no botão verde **Code** e depois em **Download ZIP**.
 2. Clique com o botão direito no arquivo baixado e escolha **Extrair tudo**.
 
-## 4. Inicie o n8n
+### 4. Inicie o n8n
 
 Dê dois cliques em **`Iniciar n8n.bat`**.
 
@@ -31,7 +43,7 @@ Dê dois cliques em **`Iniciar n8n.bat`**.
 
 Na primeira vez, o n8n pede para criar uma conta local (nome, e-mail e senha). Ela fica só no seu computador.
 
-## 5. Importe e rode o fluxo
+### 5. Importe e rode o fluxo
 
 1. Clique em **Create workflow**.
 2. No menu **⋯** (canto superior direito), escolha **Import from File** e selecione `boletim-agro-ia.json`.
