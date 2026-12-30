@@ -18,18 +18,20 @@ O prompt manda a IA usar **só** as manchetes recebidas, não inventar fatos e l
 
 ## Instalação
 
+> **Windows sem linha de comando:** siga o [passo a passo de instalação](INSTALACAO.md) e use o `Iniciar n8n.bat`.
+
 1. **Ollama:** instale em https://ollama.com/download e baixe o modelo:
    ```bash
    ollama pull llama3.2
    ```
-2. **n8n** (precisa do Node.js 20 ou mais novo, em https://nodejs.org):
+2. **n8n** (use o Node.js 22 LTS, de https://nodejs.org; versões mais novas podem falhar ao instalar o SQLite do n8n):
    ```bash
    npx n8n
    ```
    Abra http://localhost:5678 e crie seu usuário local.
 3. **Importar o fluxo:** no n8n, clique em **+ (Create Workflow)** → menu **⋯** → **Import from File** → escolha `boletim-agro-ia.json`.
 4. **Ligar o Ollama:** abra o nó **Ollama (llama3.2)** → em *Credential*, crie uma nova credencial **Ollama API** com o endereço `http://localhost:11434` → salve.
-5. Clique em **Test workflow** (ou no nó **Testar agora**). O boletim aparece no nó **Resumir com IA** e é salvo como `boletim-agro-AAAA-MM-DD.md` na pasta onde o n8n foi iniciado.
+5. Clique em **Test workflow** (ou no nó **Testar agora**). O boletim aparece no nó **Resumir com IA** e é salvo como `boletim-agro-AAAA-MM-DD.md` na pasta onde o n8n foi iniciado (com o `Iniciar n8n.bat`, na pasta `boletins`). No n8n 2.x, a gravação em disco só é permitida nas pastas listadas em `N8N_RESTRICT_FILE_ACCESS_TO`; o `.bat` já configura isso.
 6. Para rodar todo dia, ative o fluxo (chave **Active** no canto superior).
 
 ## Se a importação der erro: monte à mão (10 minutos)
