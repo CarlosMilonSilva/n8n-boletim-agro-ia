@@ -47,7 +47,7 @@ Na primeira vez, o n8n pede para criar uma conta local (nome, e-mail e senha). E
 
 1. Clique em **Create workflow**.
 2. No menu **⋯** (canto superior direito), escolha **Import from File** e selecione `boletim-agro-ia.json`.
-3. Dê dois cliques no nó **Ollama (llama3.2)** → em **Credential**, crie uma nova credencial **Ollama API** com o endereço `http://localhost:11434` → **Save**.
+3. Dê dois cliques no nó **Ollama (llama3.2)** → em **Credential**, crie uma nova credencial **Ollama API** com o endereço `http://127.0.0.1:11434` (use `127.0.0.1`, não `localhost`: no Windows o Node.js tenta primeiro o endereço IPv6 e o Ollama não responde nele) → **Save**.
 4. Clique em **Execute workflow**.
 5. O boletim aparece no nó **Resumir com IA** e é salvo na pasta **`boletins`**, dentro da pasta do projeto.
 
@@ -58,7 +58,7 @@ Na primeira vez, o n8n pede para criar uma conta local (nome, e-mail e senha). E
 | `SQLite package has not been found installed` | Node.js mais novo que o 22: refaça o passo 2, inclusive apagar a pasta `_npx` |
 | A janela fecha e diz que a versão do Node.js não serve | Refaça o passo 2 |
 | O navegador não abre sozinho | Abra `http://localhost:5678` quando a janela mostrar "Editor is now accessible" |
-| Erro no nó **Resumir com IA** | Confira se o Ollama está aberto e se a credencial usa `http://localhost:11434` |
+| Erro "fetch failed" no nó **Resumir com IA** | Na credencial do Ollama, troque `localhost` por `127.0.0.1`: `http://127.0.0.1:11434`. Confira também se o Ollama está aberto |
 | Erro "is not writable" no nó **Salvar boletim** | No nó, troque o caminho por `C:\Users\SEU_USUARIO\.n8n-files\boletim.md` |
 
 Prefere a linha de comando? Veja o [README](README.md).

@@ -30,7 +30,7 @@ O prompt manda a IA usar **só** as manchetes recebidas, não inventar fatos e l
    ```
    Abra http://localhost:5678 e crie seu usuário local.
 3. **Importar o fluxo:** no n8n, clique em **+ (Create Workflow)** → menu **⋯** → **Import from File** → escolha `boletim-agro-ia.json`.
-4. **Ligar o Ollama:** abra o nó **Ollama (llama3.2)** → em *Credential*, crie uma nova credencial **Ollama API** com o endereço `http://localhost:11434` → salve.
+4. **Ligar o Ollama:** abra o nó **Ollama (llama3.2)** → em *Credential*, crie uma nova credencial **Ollama API** com o endereço `http://127.0.0.1:11434` (use `127.0.0.1`, não `localhost`: no Windows o Node.js tenta primeiro o endereço IPv6 e o Ollama não responde nele) → salve.
 5. Clique em **Test workflow** (ou no nó **Testar agora**). O boletim aparece no nó **Resumir com IA** e é salvo como `boletim-agro-AAAA-MM-DD.md` na pasta onde o n8n foi iniciado (com o `Iniciar n8n.bat`, na pasta `boletins`). No n8n 2.x, a gravação em disco só é permitida nas pastas listadas em `N8N_RESTRICT_FILE_ACCESS_TO`; o `.bat` já configura isso.
 6. Para rodar todo dia, ative o fluxo (chave **Active** no canto superior).
 
