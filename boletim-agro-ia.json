@@ -16,7 +16,10 @@
       "name": "Todo dia às 7h",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [0, 0]
+      "position": [
+        0,
+        0
+      ]
     },
     {
       "parameters": {},
@@ -24,7 +27,10 @@
       "name": "Testar agora",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [0, 200]
+      "position": [
+        0,
+        200
+      ]
     },
     {
       "parameters": {
@@ -35,7 +41,13 @@
       "name": "Notícias do agro (RSS)",
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1,
-      "position": [240, 100]
+      "position": [
+        240,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -45,14 +57,21 @@
       "name": "10 mais recentes",
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
-      "position": [460, 100]
+      "position": [
+        460,
+        100
+      ]
     },
     {
       "parameters": {
         "fieldsToAggregate": {
           "fieldToAggregate": [
-            { "fieldToAggregate": "title" },
-            { "fieldToAggregate": "link" }
+            {
+              "fieldToAggregate": "title"
+            },
+            {
+              "fieldToAggregate": "link"
+            }
           ]
         },
         "options": {}
@@ -61,7 +80,10 @@
       "name": "Juntar manchetes",
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
-      "position": [680, 100]
+      "position": [
+        680,
+        100
+      ]
     },
     {
       "parameters": {
@@ -72,7 +94,10 @@
       "name": "Resumir com IA",
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.5,
-      "position": [900, 100]
+      "position": [
+        900,
+        100
+      ]
     },
     {
       "parameters": {
@@ -83,7 +108,10 @@
       "name": "Ollama (llama3.2)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
       "typeVersion": 1,
-      "position": [900, 320]
+      "position": [
+        900,
+        320
+      ]
     },
     {
       "parameters": {
@@ -97,7 +125,10 @@
       "name": "Transformar em arquivo",
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
-      "position": [1140, 100]
+      "position": [
+        1140,
+        100
+      ]
     },
     {
       "parameters": {
@@ -109,18 +140,101 @@
       "name": "Salvar boletim",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
-      "position": [1360, 100]
+      "position": [
+        1360,
+        100
+      ]
     }
   ],
   "connections": {
-    "Todo dia às 7h": { "main": [[{ "node": "Notícias do agro (RSS)", "type": "main", "index": 0 }]] },
-    "Testar agora": { "main": [[{ "node": "Notícias do agro (RSS)", "type": "main", "index": 0 }]] },
-    "Notícias do agro (RSS)": { "main": [[{ "node": "10 mais recentes", "type": "main", "index": 0 }]] },
-    "10 mais recentes": { "main": [[{ "node": "Juntar manchetes", "type": "main", "index": 0 }]] },
-    "Juntar manchetes": { "main": [[{ "node": "Resumir com IA", "type": "main", "index": 0 }]] },
-    "Ollama (llama3.2)": { "ai_languageModel": [[{ "node": "Resumir com IA", "type": "ai_languageModel", "index": 0 }]] },
-    "Resumir com IA": { "main": [[{ "node": "Transformar em arquivo", "type": "main", "index": 0 }]] },
-    "Transformar em arquivo": { "main": [[{ "node": "Salvar boletim", "type": "main", "index": 0 }]] }
+    "Todo dia às 7h": {
+      "main": [
+        [
+          {
+            "node": "Notícias do agro (RSS)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testar agora": {
+      "main": [
+        [
+          {
+            "node": "Notícias do agro (RSS)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notícias do agro (RSS)": {
+      "main": [
+        [
+          {
+            "node": "10 mais recentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10 mais recentes": {
+      "main": [
+        [
+          {
+            "node": "Juntar manchetes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar manchetes": {
+      "main": [
+        [
+          {
+            "node": "Resumir com IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama (llama3.2)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Resumir com IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir com IA": {
+      "main": [
+        [
+          {
+            "node": "Transformar em arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transformar em arquivo": {
+      "main": [
+        [
+          {
+            "node": "Salvar boletim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
   "settings": {},
   "pinData": {}

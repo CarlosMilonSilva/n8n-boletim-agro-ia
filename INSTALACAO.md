@@ -59,6 +59,7 @@ Na primeira vez, o n8n pede para criar uma conta local (nome, e-mail e senha). E
 | A janela fecha e diz que a versão do Node.js não serve | Refaça o passo 2 |
 | O navegador não abre sozinho | Abra `http://localhost:5678` quando a janela mostrar "Editor is now accessible" |
 | Erro "fetch failed" no nó **Resumir com IA** | Na credencial do Ollama, troque `localhost` por `127.0.0.1`: `http://127.0.0.1:11434`. Confira também se o Ollama está aberto |
+| Erro "Status code 429" no nó **Notícias do agro (RSS)** | O Google Notícias bloqueou por excesso de acessos nos testes. Espere 15 a 30 minutos. Depois de um teste bem-sucedido, fixe o resultado do nó (ícone de alfinete, **Pin data**) para não consultar o Google a cada teste |
 | Erro "is not writable" no nó **Salvar boletim** | No nó, troque o caminho por `C:\Users\SEU_USUARIO\.n8n-files\boletim.md` |
 
 Prefere a linha de comando? Veja o [README](README.md).
