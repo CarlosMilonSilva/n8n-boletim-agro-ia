@@ -37,5 +37,9 @@ echo  O navegador abre sozinho quando estiver pronto.
 echo  Para desligar o n8n, feche esta janela.
 echo.
 start "" /min powershell -NoProfile -Command "while($true){try{Invoke-WebRequest http://localhost:5678 -UseBasicParsing -TimeoutSec 3 | Out-Null; break}catch{Start-Sleep 5}}; Start-Process http://localhost:5678"
-npx -y n8n
+call npx -y n8n
+echo.
+echo  O n8n parou. Se aparecer "SQLite package has not been found", apague a pasta
+echo  %LOCALAPPDATA%\npm-cache\_npx e de dois cliques neste arquivo de novo.
+echo  Para qualquer outro erro, tire um print desta janela.
 pause
